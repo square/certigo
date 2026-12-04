@@ -25,9 +25,9 @@ jobs:
       GOTOOLCHAIN: local
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Setup Go environment
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # ratchet:actions/setup-go@v5
+        uses: actions/setup-go@v5.5.0
         with:
           # .go-version holds the exact Go version for release binaries and
           # every CI workflow. Bump it on purpose, for example for a Go
@@ -39,7 +39,7 @@ jobs:
           go env -w CGO_ENABLED=0 GOARCH=${{ matrix.target.arch }}
           go build -o certigo .
       - name: Upload a Build Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: certigo-${{ matrix.target.os }}-${{ matrix.target.arch }}
           path: certigo
@@ -54,10 +54,10 @@ jobs:
       upload_url: ${{ steps.create_release.outputs.upload_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+        uses: actions/checkout@v4.2.2
       - name: Create release
         id: create_release
-        uses: actions/create-release@0cb9c9b65d5d1901c1f53e5e66eaf4afd303e70e # ratchet:actions/create-release@v1
+        uses: actions/create-release@v1.1.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -82,14 +82,14 @@ jobs:
           - {os: 'linux', arch: 'arm64'}
           - {os: 'windows', arch: 'amd64'}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # ratchet:actions/checkout@v4
+      - uses: actions/checkout@v4.2.2
       - name: Download artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # ratchet:actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: certigo-${{ matrix.target.os }}-${{ matrix.target.arch }}
           path: dist
       - name: Upload artifact to release
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # ratchet:actions/upload-release-asset@v1
+        uses: actions/upload-release-asset@v1.0.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
