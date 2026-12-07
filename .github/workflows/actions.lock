@@ -12,11 +12,9 @@ workflows:
         - 'golangci/golangci-lint-action@v8.0.0'
     '.github/workflows/release.yaml':
         - 'actions/checkout@v4.2.2'
-        - 'actions/create-release@v1.1.4'
         - 'actions/download-artifact@v4.3.0'
         - 'actions/setup-go@v5.5.0'
         - 'actions/upload-artifact@v4.6.2'
-        - 'actions/upload-release-asset@v1.0.2'
     '.github/workflows/test.yaml':
         - 'actions/checkout@v4.2.2'
         - 'actions/setup-go@v5.5.0'
@@ -28,11 +26,6 @@ dependencies:
         commit: 'sha1-11bd71901bbe5b1630ceea73d27597364c9af683'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-release@v1.1.4':
-        ref: 'v1.1.4'
-        commit: 'sha1-0cb9c9b65d5d1901c1f53e5e66eaf4afd303e70e'
-        owner_id: 44036562
-        repo_id: 208154123
     'actions/download-artifact@v4.3.0':
         ref: 'v4.3.0'
         commit: 'sha1-d3f86a106a0bac45b974a628896c90dbdf5c8093'
@@ -58,11 +51,6 @@ dependencies:
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
-    'actions/upload-release-asset@v1.0.2':
-        ref: 'v1.0.2'
-        commit: 'sha1-e8f9f06c4b078e705bd2ea027f0926603fc9b4d5'
-        owner_id: 44036562
-        repo_id: 208154141
     'golangci/golangci-lint-action@v8.0.0':
         ref: 'v8.0.0'
         commit: 'sha1-4afd733a84b1f43292c63897423277bb7f4313a9'

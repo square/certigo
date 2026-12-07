@@ -33,6 +33,8 @@ jobs:
           # every CI workflow. Bump it on purpose, for example for a Go
           # security release. go.mod only sets the minimum version.
           go-version-file: .go-version
+          # Release builds must not restore a cache that other workflows wrote.
+          cache: false
         id: go
       - name: Build binary
         run: |
@@ -50,22 +52,17 @@ jobs:
     needs: [build]
     permissions:
       contents: write
-    outputs:
-      upload_url: ${{ steps.create_release.outputs.upload_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4.2.2
       - name: Create release
-        id: create_release
-        uses: actions/create-release@v1.1.4
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ github.ref }}
-          release_name: "Release Build (Draft)"
-          body: "Release Build (from ${{ github.ref }}/${{ github.sha }})"
-          draft: true
-          prerelease: true
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --draft --prerelease \
+            --title "Release Build (Draft)" \
+            --notes "Release Build (from $GITHUB_REF/$GITHUB_SHA)"
 
   add-assets:
     name: Add assets
@@ -89,11 +86,9 @@ jobs:
           name: certigo-${{ matrix.target.os }}-${{ matrix.target.arch }}
           path: dist
       - name: Upload artifact to release
-        uses: actions/upload-release-asset@v1.0.2
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ needs.release.outputs.upload_url }}
-          asset_path: ./dist/certigo
-          asset_name: certigo-${{ matrix.target.os }}-${{ matrix.target.arch }}
-          asset_content_type: application/octet-stream
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ASSET_NAME: certigo-${{ matrix.target.os }}-${{ matrix.target.arch }}
+        run: |
+          mv dist/certigo "dist/$ASSET_NAME"
+          gh release upload "$GITHUB_REF_NAME" "dist/$ASSET_NAME"
