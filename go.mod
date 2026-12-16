@@ -1,6 +1,6 @@
 module github.com/square/certigo
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/Masterminds/sprig/v3 v3.3.0
@@ -11,8 +11,8 @@ require (
 	github.com/mattn/go-colorable v0.1.16
 	github.com/mwitkow/go-http-dialer v0.0.0-20161116154839-378f744fb2b8
 	github.com/stretchr/testify v1.12.1
-	github.com/zmap/zcrypto v0.0.0-20260906180147-3ed30b1e9340
-	github.com/zmap/zlint/v3 v3.7.2
+	github.com/zmap/zcrypto v0.0.0-20261019024832-30d2182c7466
+	github.com/zmap/zlint/v3 v3.7.4
 	golang.org/x/crypto v0.61.0
 	software.sslmate.com/src/go-pkcs12 v0.7.4
 )
@@ -33,7 +33,7 @@ require (
 	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/shopspring/decimal v1.4.0 // indirect
 	github.com/spf13/cast v1.10.0 // indirect
-	github.com/weppos/publicsuffix-go v0.50.4-0.20260821095816-b0fdb5c2d345 // indirect
+	github.com/weppos/publicsuffix-go v0.50.4-0.20261018191641-fa5685825dd4 // indirect
 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/net v0.64.0 // indirect
