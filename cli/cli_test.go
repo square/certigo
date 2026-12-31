@@ -125,9 +125,14 @@ URI Names:
 var cipherSuiteRegex = regexp.MustCompile("(?m)^Cipher Suite: .*$")
 var cipherSuiteRepl = "Cipher Suite: XXX"
 
+// The key exchange group negotiated can vary with the peer and the Go version, so allow any.
+var keyExchangeRegex = regexp.MustCompile("(?m)^Key Exchange: .*$")
+var keyExchangeRepl = "Key Exchange: XXX"
+
 const expectedConnect string = `** TLS Connection **
 Version: TLS 1.3
 Cipher Suite: XXX
+Key Exchange: XXX
 
 ** CERTIFICATE 1 **
 Serial: 208705168425672442866264119814836220707
@@ -156,6 +161,7 @@ Found 1 valid certificate chain(s):
 ** TLS Connection **
 Version: TLS 1.3
 Cipher Suite: XXX
+Key Exchange: XXX
 
 ** CERTIFICATE 1 **
 Serial: 208705168425672442866264119814836220707
@@ -232,6 +238,7 @@ func TestConnect(t *testing.T) {
 	assert.Empty(t, testTerminal.ErrorBuf.Bytes(), "no error output expected")
 
 	out := cipherSuiteRegex.ReplaceAllLiteralString(testTerminal.OutputBuf.String(), cipherSuiteRepl)
+	out = keyExchangeRegex.ReplaceAllLiteralString(out, keyExchangeRepl)
 	assert.EqualValues(t, expectedConnect, out)
 }
 

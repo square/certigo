@@ -31,8 +31,9 @@ import (
 
 // TLSDescription has the basic information about a TLS connection
 type TLSDescription struct {
-	Version string `json:"version"`
-	Cipher  string `json:"cipher"`
+	Version     string `json:"version"`
+	Cipher      string `json:"cipher"`
+	KeyExchange string `json:"key_exchange,omitempty"`
 }
 
 // CertificateRequestInfo has the basic information about requested client certificates
@@ -49,6 +50,7 @@ type tlsInfoContext struct {
 var tlsLayout = `** TLS Connection **
 Version: {{.Conn.Version}}
 Cipher Suite: {{.Conn.Cipher}}
+Key Exchange: {{.Conn.KeyExchange}}
 {{- if .CRI}}
 
 {{"Server has requested a client certificate:" | greenify}}
@@ -73,8 +75,9 @@ func EncodeTLSInfoToText(tcs *tls.ConnectionState, cri *tls.CertificateRequestIn
 	version := lookup(tlsVersions, tcs.Version)
 	cipher := lookup(cipherSuites, tcs.CipherSuite)
 	description := TLSDescription{
-		Version: tlscolor(version),
-		Cipher:  tlscolor(explainCipher(cipher)),
+		Version:     tlscolor(version),
+		Cipher:      tlscolor(explainCipher(cipher)),
+		KeyExchange: describeKeyExchange(tcs.CurveID),
 	}
 	tlsInfoContext := tlsInfoContext{
 		Conn: &description,
@@ -122,9 +125,21 @@ func EncodeTLSToObject(t *tls.ConnectionState) interface{} {
 	version := lookup(tlsVersions, t.Version)
 	cipher := lookup(cipherSuites, t.CipherSuite)
 	return &TLSDescription{
-		version.Slug,
-		cipher.Slug,
+		Version:     version.Slug,
+		Cipher:      cipher.Slug,
+		KeyExchange: describeKeyExchange(t.CurveID),
 	}
+}
+
+// describeKeyExchange names the key exchange mechanism of a connection.
+// ConnectionState.CurveID is the named group negotiated for TLS 1.3 (which may
+// be a hybrid post-quantum group such as X25519MLKEM768) or the elliptic curve
+// used for ECDHE in TLS 1.2. A zero value means a legacy RSA key exchange.
+func describeKeyExchange(curve tls.CurveID) string {
+	if curve == 0 {
+		return "RSA key exchange"
+	}
+	return curve.String()
 }
 
 // EncodeCRIToObject returns a JSON-marshallable representation of a CertificateRequestInfo object.
